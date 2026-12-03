@@ -12,27 +12,25 @@ export default function Footer() {
           <div className="flex items-center gap-1.5">
             <Link href="/">
               <Image
-                alt="Logo"
+                alt="Spentify"
                 width={193}
                 height={34}
-                loading='eager'
-                fetchPriority="high"
                 decoding="async"
                 className={'w-auto h-[36px]'}
                 src="/logo.png"
               />
             </Link>
-            <h1 className='font-base text-lg font-medium'>Spentify</h1>
+            <span className='font-base text-lg font-medium'>Spentify</span>
           </div>
           <p className="text-sm">
             A simple, clean expense tracker to manage spending, budgets, and savings.
           </p>
 
           <div className="flex gap-3 py-2">
-            <Link href="https://x.com/spentify__app" target="_blank">
+            <Link href="https://x.com/spentify__app" target="_blank" aria-label="Spentify on X">
               <XIcon className="w-4 h-4" />
             </Link>
-            <Link href="https://www.instagram.com/spentify.app/" target="_blank">
+            <Link href="https://www.instagram.com/spentify.app/" target="_blank" aria-label="Spentify on Instagram">
               <MagnifierIcon className="w-4 h-4" />
             </Link>
           </div>
@@ -41,6 +39,8 @@ export default function Footer() {
             <Link href="/tips" className="hover:text-gray-950">
               Money Tips
             </Link>
+            <Link href="/blog" className="hover:text-gray-950">Blog</Link>
+            <Link href="/calculators/50-30-20" className="hover:text-gray-950">Budget Calculator</Link>
             <Link href="/help" className="hover:text-gray-950">
               Help Center
             </Link>

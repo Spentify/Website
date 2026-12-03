@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import Hero from '@/components/sections/hero'
 import DownloadButtons from '@/components/download-buttons'
@@ -8,12 +9,12 @@ export const metadata: Metadata = {
   title: "Spentify — Simple Expense Tracker & Budget App",
   description: "See where your money goes and what you have left with Spentify, a simple expense tracker for managing spending, budgets, and savings.",
   alternates: {
-    canonical: "https://spentify.app/",
+    canonical: "/",
   },
   openGraph: {
     title: "Spentify — Simple Expense Tracker & Budget App",
     description: "See where your money goes and what you have left. Track spending, manage budgets, and build savings with Spentify.",
-    url: "https://spentify.app/",
+    url: "/",
     type: "website",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Spentify — Simple expense tracking and budgeting" }],
   },
@@ -28,6 +29,21 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "@id": `${SITE_URL}/#app`,
+        name: "Spentify",
+        applicationCategory: "FinanceApplication",
+        operatingSystem: "iOS, Android",
+        description: "Track everyday expenses, manage budgets, and see what’s left.",
+        url: SITE_URL,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        downloadUrl: [
+          "https://apps.apple.com/kh/app/spentify-expense-tracker/id1439556350",
+          "https://play.google.com/store/apps/details?id=com.apppeppers.jamnay",
+        ],
+      }).replace(/</g, "\\u003c") }} />
       <Hero />
       <ScrollReveal>
         <section id="features" className="container scroll-mt-8 px-5 py-20 sm:px-8 lg:py-28">

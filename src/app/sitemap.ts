@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllBlogPosts } from "@/lib/blog";
-
-const baseUrl = "https://spentify.app";
+import { helpArticles, helpTopics } from "@/lib/help-articles";
+import { SITE_URL as baseUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const blogPosts: MetadataRoute.Sitemap = getAllBlogPosts().map((post) => ({
@@ -47,6 +47,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    ...helpTopics.map((topic) => ({ url: `${baseUrl}/help/topics/${topic.slug}` })),
+    ...helpArticles.map((article) => ({ url: `${baseUrl}/help/${article.slug}` })),
     ...blogPosts,
   ];
 }

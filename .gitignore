@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local SEO audit artifacts
+/ACTION-PLAN.md
+/FULL-AUDIT-REPORT.md
+/screenshots/
+/seo-audit-evidence/

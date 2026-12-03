@@ -1,3 +1,4 @@
+import BreadcrumbSchema from "@/components/breadcrumb-schema";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -50,6 +51,10 @@ export default async function HelpTopicPage({
 
   return (
     <main>
+      <BreadcrumbSchema items={[
+        { name: "Help Center", path: "/help" },
+        { name: topic.name, path: `/help/topics/${topic.slug}` },
+      ]} />
       <section className="border-b border-[#e8ecf1] bg-[linear-gradient(180deg,#f4f9ff_0%,#ffffff_100%)]">
         <div className="container px-5 py-12 md:px-0 md:py-16">
           <nav

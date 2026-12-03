@@ -8,7 +8,7 @@ export default function Header() {
         <div className="flex justify-center items-center gap-1.5">
           <Link href="/">
             <Image
-              alt="Logo"
+              alt="Spentify"
               width={193}
               height={34}
               loading='eager'
@@ -18,7 +18,7 @@ export default function Header() {
               src="/logo.png"
             />
           </Link>
-          <h1 className='font-base text-lg font-medium'>Spentify</h1>
+          <span className='font-base text-lg font-medium'>Spentify</span>
         </div>
         <nav aria-label="Main navigation" className="flex items-center gap-3 sm:gap-5 text-sm font-medium text-gray-600">
           <Link href="/tips" className="transition-colors hover:text-gray-950">

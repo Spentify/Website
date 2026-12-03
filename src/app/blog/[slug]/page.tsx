@@ -1,3 +1,5 @@
+import BreadcrumbSchema from "@/components/breadcrumb-schema";
+import { SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -27,7 +29,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const post = getBlogPost((await params).slug);
   if (!post) notFound();
 
-  const articleUrl = `https://spentify.app/blog/${post.slug}`;
+  const articleUrl = `${SITE_URL}/blog/${post.slug}`;
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -35,13 +37,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     description: post.description,
     datePublished: post.date,
     dateModified: post.date,
-    author: { "@type": "Organization", name: post.author },
-    publisher: { "@type": "Organization", name: "Spentify", logo: { "@type": "ImageObject", url: "https://spentify.app/logo.png" } },
+    author: { "@type": "Organization", name: post.author, url: SITE_URL },
+    publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Spentify", url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } },
     mainEntityOfPage: articleUrl,
   };
 
   return (
     <main className="bg-white">
+      <BreadcrumbSchema items={[{ name: "Blog", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <article className="container px-5 py-12 sm:py-20 md:px-0">
         <div className="mx-auto max-w-3xl">

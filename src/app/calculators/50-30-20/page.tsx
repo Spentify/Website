@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import { Plus } from "lucide-react";
 import FiftyThirtyTwentyCalculator from "@/components/calculators/fifty-thirty-twenty-calculator";
@@ -37,7 +38,7 @@ const structuredData = [
     "@context": "https://schema.org",
     "@type": "WebApplication",
     name: "50/30/20 Budget Calculator",
-    url: "https://spentify.app/calculators/50-30-20",
+    url: `${SITE_URL}/calculators/50-30-20`,
     applicationCategory: "FinanceApplication",
     operatingSystem: "Any",
     description,

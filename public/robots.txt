@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://spentify.app/sitemap.xml
+Sitemap: https://www.spentify.app/sitemap.xml

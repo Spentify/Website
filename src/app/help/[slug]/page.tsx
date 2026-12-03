@@ -1,3 +1,4 @@
+import BreadcrumbSchema from "@/components/breadcrumb-schema";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -58,6 +59,11 @@ export default async function HelpArticlePage({ params }: ArticlePageProps) {
 
   return (
     <main>
+      <BreadcrumbSchema items={[
+        { name: "Help Center", path: "/help" },
+        ...(topic ? [{ name: topic.name, path: `/help/topics/${topic.slug}` }] : []),
+        { name: article.title, path: `/help/${article.slug}` },
+      ]} />
       <article className="container px-5 py-10 md:px-0 md:py-16">
         <nav
           aria-label="Breadcrumb"
